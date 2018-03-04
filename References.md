@@ -1,1 +1,2 @@
-Welcome to the iDBUtils wiki!
+javaweb学习总结(四十一)——Apache的DBUtils框架学习
+http://www.cnblogs.com/xdp-gacl/p/4007225.html
