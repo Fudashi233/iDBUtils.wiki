@@ -22,7 +22,7 @@
      */
     public static boolean loadDriver(ClassLoader classLoader, String driverClassName) {
         try {
-            Class<?> loadedClass = classLoader.loadClass(driverClassName); //Driver第一次被注册
+            Class<?> loadedClass = classLoader.loadClass(driverClassName); //特别注意这不会注册Driver
 
             if (!Driver.class.isAssignableFrom(loadedClass)) {
                 return false;
@@ -39,7 +39,7 @@
             }
 
             try {
-                Driver driver = driverConstructor.newInstance();
+                Driver driver = driverConstructor.newInstance();//Driver第一次被注册
                 DriverManager.registerDriver(new DriverProxy(driver)); //Driver第二次被注册
             } finally {
                 driverConstructor.setAccessible(isConstructorAccessible);
