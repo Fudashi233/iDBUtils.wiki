@@ -1,4 +1,4 @@
-### DBUtils.loadDriver()方法的作用是什么
+### DBUtils.loadDriver() && DriverProxy
 ```
     /**
      * Loads and registers a database driver class.
@@ -54,4 +54,7 @@
     }
 
 ```
-通过源码大致知道是注册一个代理的Driver对象，但是通过源码也知道最终会有两个Driver注册到DriverManager中，DriverManager.getConnection()通过debug获知获取的是第一个Driver，那个Driver代理是不是就没用了？一头的问号。
+通过查资料得知，这一方法的作用是
+“这一方法装载并注册JDBC驱动程序，如果成功就返回 true,不需要去捕捉 ClassNotFoundException 异常。通过返回值判断驱动程序是否加载成功。”大致就是避免显示的调用 Class.forName(DRIVER_CLASS_NAME)。首先说说**我自认为**的问题所在，通过阅读 loadDriver()的源码，我们可知，他最终会注册两个 Driver 放入容器中，其中一个还是代理对象。但是 DriverManager.getConnection() 时，取的是第一个 Driver，第二个代理 Dirver 对象根本没用到。另外JDBC 4.0支持 java SPI 机制，无需显示的调用 Class.forName（）了。
+
+所以我打算重新编写loadDriver()，在方法里面仅注册一个 Driver 对象
