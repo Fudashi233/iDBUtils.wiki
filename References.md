@@ -9,3 +9,6 @@ http://commons.apache.org/proper/commons-dbutils/archives/1.6/apidocs/index.html
 
 Commons DbUtils 源码阅读一  
 http://cuics-100.iteye.com/blog/814491
+
+common—dbutils的使用  
+http://blog.sina.com.cn/s/blog_a94593820102vwn3.html
